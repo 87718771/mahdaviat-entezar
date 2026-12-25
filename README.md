@@ -1,14 +1,33 @@
 # اتاق فرمان مهدوی
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+نسخهٔ اولیهٔ قابل اجرا برای «بازی کن، بیاموز، خلاق باش و آینده را بساز». رابط فارسی و راست‌چین، واکنش‌گرا و قابل استفاده با لمس/ماوس است.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+## راه‌اندازی
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+پیش‌نیاز: Node.js و pnpm. در پوشهٔ پروژه اجرا کنید:
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+```bash
+pnpm install
+pnpm dev:static
+```
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+سپس نشانی محلی اعلام‌شدهٔ Vite (به‌طور پیش‌فرض `http://localhost:3000`) را باز کنید. برای آزمون نوع و ساخت نسخهٔ ایستا:
+
+```bash
+pnpm check
+pnpm build:static
+```
+
+فایل‌های وبِ ساخته‌شده در `dist/public/` قرار می‌گیرند. در پروژهٔ Manus، Preview مدیریت‌شده آماده است و اجرای توسعه با فرمان `pnpm dev:static` روی پورت ۳۰۰۰ انجام می‌شود.
+
+## قابلیت‌های حاضر
+
+داشبورد شامل پنج درگاه اصلی بازی‌ساز، استودیوی محتوا، اتاق مأموریت، نقشهٔ یاران و دستیار خلاقیت است؛ پنل معلم نمونه نیز در دسترس است. چهار مأموریت، هرکدام سه پرسش چندگزینه‌ای دارند. پاسخ درست امتیاز می‌دهد، تکمیل هر مأموریت نشان/پاداش دارد و فعالیت‌های نقشه نیز امتیاز ثبت می‌کنند. نام و نقش ۱ تا ۴ بازیکن، انتخاب همکاری یا رقابت دوستانه، طرح‌های بازی، پیش‌نویس‌های استودیو، فعالیت‌های معلم و پیشرفت در `localStorage` همان مرورگر ذخیره می‌شوند. طرح‌ها و گزارش محلی را می‌توان به‌صورت فایل متنی یا JSON دریافت کرد. «حالت نمایشگاهی» تمام‌صفحهٔ مرورگر را در دستگاه‌های پشتیبان فعال می‌کند.
+
+## مرزهای نسخهٔ اولیه
+
+ذخیره‌سازی فقط روی همان مرورگر و دستگاه است؛ حساب معلم/دانش‌آموز، پایگاه داده، انتقال پیشرفت بین دستگاه‌ها، رتبه‌بندی آنلاین و اتصال WebSocket پیاده نشده‌اند. یار خلاق پاسخ قالب‌بندی‌شدهٔ نمایشی می‌دهد و به مدل هوش مصنوعی وصل نیست. بازی‌ساز و استودیو پیش‌نمایش/طرح متنی می‌سازند، نه بازی یا انیمیشن قابل انتشار. پنل معلم، بارگذاری فایل و فهرست فعالیت‌ها نیز نمونهٔ محلی‌اند. محتوای آموزشی از نقل‌قول و حدیثِ بی‌منبع استفاده نمی‌کند.
+
+## انتقال پروژه
+
+سورس کامل در این پوشه و پروژهٔ Webdev متصل به آن نگهداری می‌شود. ساختار اصلی: `client/src/pages/Home.tsx` (نماها و تعاملات)، `client/src/index.css` (پوستهٔ واکنش‌گرا)، `client/index.html` (زبان و جهت سند)، `requirements.md` و `architecture.md`. این نسخه وابستگی تازه‌ای خارج از starter اضافه نمی‌کند.
